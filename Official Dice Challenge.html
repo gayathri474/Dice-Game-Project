@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dice Challenge</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Game Title -->
+    <h1 class="gameStart">Let Start the Game</h1>
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+      <p><span id="scoreName1">Player 1</span> Score: <span id="score1">0</span></p>
+      <p><span id="scoreName2">Player 2</span> Score: <span id="score2">0</span></p>
+    </div>
+    <!-- Edit Names Button -->
+    <div>
+      <button onclick="changeName()">Edit the names</button>
+    </div>
+    <!-- Player 1 -->
+    <div class="dice">
+      <p class="name1">Player 1</p>
+      <img class="img1" src="images/dice6.png">
+    </div>
+    <!-- Player 2 -->
+    <div class="dice">
+      <p class="name2">Player 2</p>
+      <img class="img2" src="images/dice6.png">
+    </div>
+    <!-- Roll Dice Button -->
+    <div class="play">
+      <button onclick="playGame()">Roll Dice</button>
+    </div>
+
+  </div>
+  <script>
+    let score1 = 0;
+    let score2 = 0;
+
+    function changeName() {
+      var playerName1 = prompt("Please enter player 1 name:");
+      var playerName2 = prompt("Please enter player 2 name:");
+
+      if (playerName1) {
+        document.querySelector(".name1").textContent = playerName1;
+        document.getElementById("scoreName1").textContent = playerName1;
+      }
+
+      if (playerName2) {
+        document.querySelector(".name2").textContent = playerName2;
+        document.getElementById("scoreName2").textContent = playerName2;
+      }
+    }
+
+    function playGame() {
+      var name1 = document.querySelector(".name1").textContent;
+      var name2 = document.querySelector(".name2").textContent;
+
+      var diceNumber = ["1", "2", "3", "4", "5", "6"];
+
+      var chooseDice1 = Math.floor(Math.random() * diceNumber.length);
+      var chooseDice2 = Math.floor(Math.random() * diceNumber.length);
+
+      var individualDice1 = diceNumber[chooseDice1];
+      var individualDice2 = diceNumber[chooseDice2];
+
+      document.querySelector(".img1").src = `images/dice${individualDice1}.png`;
+      document.querySelector(".img2").src = `images/dice${individualDice2}.png`;
+
+      if (Number(individualDice1) > Number(individualDice2)) {
+        document.querySelector(".gameStart").textContent = `${name1} wins!`;
+        score1++;
+      } 
+      else if (Number(individualDice2) > Number(individualDice1)) {
+        document.querySelector(".gameStart").textContent = `${name2} wins!`;
+        score2++;
+      } 
+      else {
+        document.querySelector(".gameStart").textContent = "Both is a Tie";
+      }
+
+      document.getElementById("score1").textContent = score1;
+      document.getElementById("score2").textContent = score2;
+    }
+  </script>
+
+</body>
+</html>
